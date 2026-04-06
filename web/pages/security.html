@@ -1,0 +1,46 @@
+<!-- Security Danışmanlıkları -->
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h1 class="text-5xl font-bold mb-4">Güvenlik Danışmanlıkları</h1>
+    <p class="text-zinc-400 mb-12">Tun Linux ve dahil edilen araçlarla ilgili güvenlik sorunları ve güncellemeler</p>
+
+    <div id="advisoriesList" class="space-y-4">
+        <!-- Danışmanlıklar buraya yüklenecek -->
+    </div>
+</div>
+
+<script>
+    async function loadAdvisories() {
+        try {
+            const res = await fetch('/api/v1/advisories');
+            const data = await res.json();
+            const list = document.getElementById('advisoriesList');
+            
+            const severityColors = {
+                critical: 'bg-red-900/20 border-red-700',
+                high: 'bg-orange-900/20 border-orange-700',
+                medium: 'bg-yellow-900/20 border-yellow-700',
+                low: 'bg-blue-900/20 border-blue-700',
+            };
+
+            list.innerHTML = data.data.map(advisory => `
+                <div class="border ${severityColors[advisory.severity] || 'border-zinc-800'} p-6 rounded-lg hover:bg-opacity-75 transition">
+                    <div class="flex justify-between items-start mb-2">
+                        <h3 class="text-lg font-bold">${advisory.advisory_id}</h3>
+                        <span class="px-3 py-1 rounded text-sm font-semibold uppercase">${advisory.severity}</span>
+                    </div>
+                    <h4 class="text-base font-semibold mb-2">${advisory.title}</h4>
+                    <p class="text-zinc-400 mb-3">${advisory.description}</p>
+                    <div class="flex items-center gap-4">
+                        <span class="text-sm text-zinc-400">Etkilenen: ${advisory.affected_pkg}</span>
+                        ${advisory.fixed_version ? `<span class="text-sm text-green-500">Düzeltme: v${advisory.fixed_version}</span>` : ''}
+                        ${advisory.cve_ids ? `<span class="text-sm text-zinc-400">CVE: ${advisory.cve_ids.join(', ')}</span>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        } catch (err) {
+            console.error('Danışmanlıklar yüklenemedi:', err);
+        }
+    }
+
+    loadAdvisories();
+</script>

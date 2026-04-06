@@ -1,0 +1,38 @@
+<!-- Wiki Sayfası -->
+<div class="max-w-7xl mx-auto px-4 py-16">
+    <h1 class="text-5xl font-bold mb-8">Dokümantasyon</h1>
+    
+    <div class="grid grid-cols-4 gap-6 mb-12">
+        <input type="search" id="wikiSearch" placeholder="Ara..." class="col-span-4 bg-zinc-900 border border-zinc-800 px-4 py-2 rounded">
+    </div>
+
+    <div id="wikiContent" class="grid grid-cols-3 gap-8">
+        <!-- Wiki kategorileri buraya yüklenecek -->
+    </div>
+</div>
+
+<script>
+    async function loadWiki() {
+        try {
+            const res = await fetch('/api/v1/wiki');
+            const data = await res.json();
+            const content = document.getElementById('wikiContent');
+            content.innerHTML = data.data.map(article => `
+                <div class="border border-zinc-800 p-6 rounded-lg hover:bg-zinc-950 transition cursor-pointer">
+                    <h3 class="text-lg font-bold mb-2">${article.title}</h3>
+                    <p class="text-zinc-400 text-sm mb-4">${article.description}</p>
+                    <a href="#" onclick="viewArticle('${article.slug}')" class="text-white font-semibold">Oku →</a>
+                </div>
+            `).join('');
+        } catch (err) {
+            console.error('Wiki yüklenemedi:', err);
+        }
+    }
+
+    function viewArticle(slug) {
+        // Article detail view
+        alert('Makale: ' + slug);
+    }
+
+    loadWiki();
+</script>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TUR | Tun User Repository</title>
+    <meta name="description" content="TUR — Tun User Repository. 300+ curated open-source security tools organized by category.">
+    <meta property="og:title" content="TUR | Tun User Repository">
+    <meta property="og:description" content="300+ curated security tools: Blue Team, DFIR, OSINT, Network Security, Reverse Engineering and more.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23fff'/><text x='16' y='24' font-size='22' font-family='monospace' font-weight='bold' text-anchor='middle' fill='%23000'>T</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="selection:bg-white selection:text-black">
+    <nav class="sticky top-0 z-50 border-b border-white/10 bg-black">
+        <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="tun-linux-prototype.html" class="mono text-sm uppercase tracking-wide">Tun Linux</a>
+            </div>
+            <div class="hidden md:flex items-center gap-6 text-sm text-zinc-400">
+                <a href="tun-linux-prototype.html" class="hover:text-white" data-i18n="nav_home">Ana Sayfa</a>
+                <a href="tur.html" class="text-white">TUR</a>
+                <a href="wiki.html" class="hover:text-white">Wiki</a>
+                <a href="forums.html" class="hover:text-white" data-i18n="nav_forums">Forums</a>
+                <a href="https://gitlab.com/Tun-linux-os" target="_blank" rel="noreferrer" class="hover:text-white" data-i18n="nav_gitlab">GitLab</a>
+                <a href="security.html" class="hover:text-white" data-i18n="nav_security">Security</a>
+                <a href="download.html" class="hover:text-white" data-i18n="nav_download">Indir</a>
+                <a href="https://github.com/tunLinux" target="_blank" rel="noreferrer" class="hover:text-white">GitHub</a>
+                <div class="lang-menu">
+                    <button type="button" class="nav-pill mono" data-i18n="nav_languages" onclick="toggleLangMenu()">Diller</button>
+                    <div id="langDropdown" class="lang-dropdown hidden">
+                        <button type="button" onclick="setLang('tr'); closeLangMenu();" class="lang-option mono" data-lang="tr">Turkce</button>
+                        <button type="button" onclick="setLang('en'); closeLangMenu();" class="lang-option mono" data-lang="en">English</button>
+                        <button type="button" onclick="setLang('ar'); closeLangMenu();" class="lang-option mono" data-lang="ar">Arabic</button>
+                        <button type="button" onclick="setLang('ru'); closeLangMenu();" class="lang-option mono" data-lang="ru">Russian</button>
+                    </div>
+                </div>
+            </div>
+            <button class="md:hidden text-white" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden border-t border-zinc-900 bg-black px-6 py-4 space-y-3">
+            <a href="tun-linux-prototype.html" class="block text-sm text-zinc-400 hover:text-white" data-i18n="nav_home">Ana Sayfa</a>
+            <a href="tur.html" class="block text-sm text-white">TUR</a>
+            <a href="wiki.html" class="block text-sm text-zinc-400 hover:text-white">Wiki</a>
+            <a href="forums.html" class="block text-sm text-zinc-400 hover:text-white" data-i18n="nav_forums">Forums</a>
+            <a href="https://gitlab.com/Tun-linux-os" target="_blank" rel="noreferrer" class="block text-sm text-zinc-400 hover:text-white" data-i18n="nav_gitlab">GitLab</a>
+            <a href="security.html" class="block text-sm text-zinc-400 hover:text-white" data-i18n="nav_security">Security</a>
+            <a href="download.html" class="block text-sm text-zinc-400 hover:text-white" data-i18n="nav_download">Indir</a>
+            <a href="https://github.com/tunLinux" target="_blank" rel="noreferrer" class="block text-sm text-zinc-400 hover:text-white">GitHub</a>
+            <div class="pt-2 border-t border-zinc-900 text-[11px] uppercase tracking-[0.2em] text-zinc-500 mono" data-i18n="nav_languages">Diller</div>
+            <div class="flex items-center gap-2 pt-2 border-t border-zinc-900">
+                <button onclick="setLang('tr')" class="lang-btn active mono" data-lang="tr">TR</button>
+                <button onclick="setLang('en')" class="lang-btn mono" data-lang="en">EN</button>
+                <button onclick="setLang('ar')" class="lang-btn mono" data-lang="ar">AR</button>
+                <button onclick="setLang('ru')" class="lang-btn mono" data-lang="ru">RU</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-10">
+        <header class="mb-8">
+            <p class="mono text-[11px] uppercase tracking-[0.24em] text-zinc-500 mb-3" data-i18n="subtitle">Tun User Repository</p>
+            <h1 class="text-2xl font-semibold mb-2" data-i18n="title">Arac Dizini</h1>
+            <p class="text-zinc-400 text-sm" data-i18n="desc">Arama yapin, kategori secin, resmi Tun reposuna veya kaynaga gidin.</p>
+        </header>
+
+        <section class="mb-8 rounded-lg border border-zinc-800 bg-zinc-900/30 p-4 text-sm text-zinc-400">
+            <p data-i18n="repo_note">Bazi kayitlar sorgu sablonu veya referans linkidir. `example.com` gecen satirlarda kendi hedef alan adinizi kullanin. Resmi Tun reposu hazir olmayan kategoriler `Pending` olarak gosterilir.</p>
+        </section>
+
+        <section class="mb-8">
+            <div class="grid md:grid-cols-[1fr_220px] gap-4">
+                <input
+                    id="searchInput"
+                    type="text"
+                    data-i18n-placeholder="search_placeholder"
+                    placeholder="Arama..."
+                    class="w-full bg-black border border-zinc-800 rounded-md px-4 py-3 text-sm focus:outline-none focus:border-white"
+                />
+                <select
+                    id="categorySelect"
+                    class="w-full bg-black border border-zinc-800 rounded-md px-4 py-3 text-sm focus:outline-none focus:border-white"
+                >
+                    <option value="All" data-i18n-option="filter_all">Tumunu Goster</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="mb-4 flex items-center justify-between text-sm">
+            <div class="text-zinc-400"><span data-i18n="visible">Gorunen</span>: <span id="resultCount" class="text-white">0</span></div>
+            <div class="text-zinc-500">
+                <span data-i18n="total">Toplam</span>: <span id="totalCount" class="text-white">0</span> &middot;
+                GitHub: <a href="https://github.com/tunLinux" target="_blank" rel="noreferrer" class="text-white hover:underline">tunLinux</a>
+            </div>
+        </section>
+
+        <section>
+            <div class="line hidden md:grid grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)_100px_100px] gap-4 px-4 py-3 text-[11px] uppercase tracking-[0.18em] text-zinc-500 mono">
+                <div data-i18n="col_name">Isim</div>
+                <div data-i18n="col_desc">Aciklama</div>
+                <div>Tun Repo</div>
+                <div data-i18n="col_source">Kaynak</div>
+            </div>
+            <div id="repoList"></div>
+            <div id="emptyState" class="hidden px-4 py-8 text-zinc-500 text-sm" data-i18n="no_results">Sonuc bulunamadi.</div>
+        </section>
+    </main>
+
+    
+        
+    
+    <script src="data.js"></script>
+    <script src="i18n.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
